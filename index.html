@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prospector Inmobiliario GT · Encuentra Compradores Calificados en Guatemala</title>
+  <title>Prospector Inmobiliario GT · Fuentes de Compradores Calificados en Guatemala</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -48,16 +48,16 @@
   <header class="bg-[#0F2942] text-white border-b border-[#1A3C5E] sticky top-0 z-40 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex items-center justify-between gap-4">
-        <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+        <a href="#inicio" class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-xl bg-[#B8860B] flex items-center justify-center text-white font-bold text-sm shadow">
             GT
           </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-base tracking-tight">Prospector Inmobiliario GT</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-bold text-base tracking-tight"><span class="hidden sm:inline">Prospector Inmobiliario GT</span><span class="sm:hidden">Prospector GT</span></span>
               <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full">Guatemala 2026</span>
             </div>
-            <span class="block text-[11px] text-slate-300 leading-none mt-0.5">Para agentes y corredores de bienes raíces en Guatemala</span>
+            <span class="hidden sm:block text-[11px] text-slate-300 leading-none mt-0.5">Para agentes y corredores de bienes raíces en Guatemala</span>
           </div>
         </a>
 
@@ -72,7 +72,7 @@
         <div class="flex items-center gap-2">
           <button id="btn-nav-demo" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#B8860B] hover:bg-[#9A7009] text-white transition shadow-sm">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>Solicitar mi versión</span>
+            <span class="hidden sm:inline">Solicitar mi versión</span><span class="sm:hidden">Solicitar</span>
           </button>
           <button id="btn-mobile-menu" type="button" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
             <i data-lucide="menu" class="w-4 h-4"></i>
@@ -106,7 +106,7 @@
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-              Encuentra compradores reales en Guatemala, <span class="text-amber-300">calificados por probabilidad</span>
+              Encuentra fuentes de compradores en Guatemala, <span class="text-amber-300">ordenadas por índice de prioridad</span>
             </h1>
 
             <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
@@ -173,7 +173,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
           <div class="flex items-center justify-between text-xs font-medium text-gray-500">
-            <span>Calificación Objetiva</span>
+            <span>Índice de prioridad</span>
             <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
           </div>
           <div class="text-2xl font-extrabold text-[#0F2942] mt-1">5 Factores</div>
@@ -228,7 +228,7 @@
 
         <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-3">
           <div class="w-10 h-10 rounded-xl bg-[#B8860B] text-white font-extrabold flex items-center justify-center text-base">2</div>
-          <h3 class="text-base font-bold text-[#0F2942]">Califica por probabilidad (%)</h3>
+          <h3 class="text-base font-bold text-[#0F2942]">Califica por índice de prioridad (%)</h3>
           <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
             Cruza cada inmueble con 12 segmentos activos en Guatemala o evalúa leads propios de WhatsApp con cálculo automático de cuota (Mi Primera Casa 5.5%, BAM Hogar 7.20% [propio], G&amp;T FHA 7.26%) y gastos SAT.
           </p>
@@ -250,8 +250,9 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Prueba el motor Guatemala</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Simulador de Probabilidad + Cuota FHA y Gastos SAT</h2>
-            <p class="text-sm text-gray-600 mt-1">Ingresa una propiedad y un comprador real para ver su porcentaje de cierre, cuota bancaria mensual e impuestos de escritura.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Simulador de Índice de Prioridad + Cuota FHA y Gastos SAT</h2>
+            <p class="text-sm text-gray-600 mt-1">Ingresa una propiedad y un comprador para ver su índice de prioridad, la cuota bancaria mensual y los impuestos de escritura.</p>
+            <p class="text-xs text-gray-500 mt-2">El índice es un promedio ponderado de cinco factores: presupuesto 25%, afinidad de zona 20%, régimen fiscal y enganche 20%, opción de crédito 20% y urgencia 15%. Es un índice de ajuste, no una probabilidad estadística de cierre.</p>
           </div>
           <span class="text-xs font-medium text-gray-500 bg-[#F8F7F4] border border-gray-200 px-3 py-1.5 rounded-lg self-start md:self-auto">
             Referencias Banguat / FHA / SAT 2026
@@ -310,18 +311,22 @@
                 </select>
               </div>
             </div>
+
+            <p class="text-[11px] leading-relaxed text-gray-600 bg-white border border-gray-200 rounded-lg p-3">
+              <strong class="text-[#0F2942]">Primera venta</strong> no significa «casa nueva»: es la primera transferencia después de la primera inscripción de dominio en el Registro de la Propiedad. La base imponible es la mayor entre el precio de la factura, el precio en la escritura y el valor de la matrícula municipal (Criterio SAT 3-2025).
+            </p>
           </div>
 
           <div class="lg:col-span-5 bg-[#0F2942] text-white rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between space-y-4">
             <div class="space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Probabilidad de Cierre</span>
-                <span id="sim-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Alta Probabilidad</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Índice de Prioridad</span>
+                <span id="sim-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Prioridad Alta</span>
               </div>
 
               <div class="flex items-baseline gap-3">
                 <span id="sim-score" class="text-5xl font-extrabold text-white">92%</span>
-                <span class="text-xs text-slate-300">calificación ponderada</span>
+                <span class="text-xs text-slate-300">promedio ponderado (0–100)</span>
               </div>
 
               <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
@@ -372,7 +377,7 @@
               </div>
               <div class="bg-[#F8F7F4] rounded-xl p-3 border border-gray-200 text-center">
                 <div class="text-xl font-extrabold text-emerald-700">83%</div>
-                <div class="text-[11px] text-gray-500">Probabilidad media</div>
+                <div class="text-[11px] text-gray-500">Índice medio</div>
               </div>
               <div class="bg-[#F8F7F4] rounded-xl p-3 border border-gray-200 text-center">
                 <div class="text-xl font-extrabold text-amber-700">8</div>
@@ -581,7 +586,7 @@
   <footer class="bg-white border-t border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
       <div><strong>Prospector Inmobiliario GT</strong> · Inteligencia de compradores para agentes y corredores en Guatemala.</div>
-      <div>Datos de referencia FHA/CHN, Banguat y SAT actualizados a 2026.</div>
+      <div>Base de las cifras: CHN (FAQ Mi Primera Casa 2026 y Reglamento FAPRIVI), Acuerdo Gubernativo 256-2025, Decreto 37-92, Criterio SAT 3-2025, Decreto 18-2026 y Banguat.</div>
     </div>
   </footer>
 
@@ -589,7 +594,7 @@
     const HERO_SAMPLES = [
       {
         sector: 'PRIMERA VIVIENDA',
-        tier: 'Alta Probabilidad',
+        tier: 'Prioridad Alta',
         tierClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
         barClass: 'bg-emerald-600',
         textClass: 'text-emerald-700',
@@ -604,7 +609,7 @@
       },
       {
         sector: 'CORPORATIVO',
-        tier: 'Alta Probabilidad',
+        tier: 'Prioridad Alta',
         tierClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
         barClass: 'bg-emerald-600',
         textClass: 'text-emerald-700',
@@ -619,7 +624,7 @@
       },
       {
         sector: 'INVERSIÓN / AIRBNB',
-        tier: 'Alta Probabilidad',
+        tier: 'Prioridad Alta',
         tierClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
         barClass: 'bg-emerald-600',
         textClass: 'text-emerald-700',
@@ -641,7 +646,7 @@
       },
       {
         q: '¿Cómo calcula los impuestos de compraventa ante la SAT?',
-        a: 'Distingue automáticamente entre primera venta (12% IVA incluido en el precio, con exención hasta Q250,000) y segunda venta o siguientes (3% de Timbre Fiscal según el Decreto 37-92), y refleja el IUSI en Q0 para vivienda conforme al Decreto 18-2026 (vigente desde el 26 de noviembre de 2026; el 9 por millar aplica únicamente a inmuebles comerciales arriba de Q1,000,000).'
+        a: 'Distingue primera venta (12% de IVA incluido en el precio) de segunda venta o siguientes (3% de Timbre Fiscal según el Decreto 37-92). Primera venta no es «casa nueva»: es la primera transferencia después de la primera inscripción de dominio en el Registro de la Propiedad, y la base imponible es la mayor entre el precio de la factura, el precio en la escritura y el valor de la matrícula municipal (Criterio SAT 3-2025). La exención de IVA hasta Q250,000 no es solo por precio: exige vivienda de hasta 80 m², valor que no exceda Q250,000 y que el comprador acredite carencia de bienes (art. 7, numeral 12, Ley del IVA); esa venta queda exenta de IVA y de timbre. Además refleja el IUSI en Q0 para vivienda conforme al Decreto 18-2026 (vigente desde el 26 de noviembre de 2026; el 9 por millar aplica únicamente a inmuebles comerciales arriba de Q1,000,000).'
       },
       {
         q: '¿Puedo agregar mis propias propiedades en Quetzales o Dólares?',
@@ -709,7 +714,7 @@
             <p class="text-[11px] text-gray-500">${item.location}</p>
           </div>
           <div class="text-right shrink-0">
-            <div class="text-[10px] font-semibold uppercase text-gray-500">Probabilidad</div>
+            <div class="text-[10px] font-semibold uppercase text-gray-500">Índice</div>
             <div class="text-2xl font-extrabold ${item.textClass}">${item.prob}%</div>
           </div>
         </div>
@@ -762,7 +767,7 @@
 
       if (prob >= 80) {
         bar.className = 'h-full bg-emerald-400 transition-all duration-300';
-        badge.textContent = 'Alta Probabilidad';
+        badge.textContent = 'Prioridad Alta';
         badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
       } else if (prob >= 65) {
         bar.className = 'h-full bg-amber-400 transition-all duration-300';
@@ -790,8 +795,8 @@
         taxLabel = 'Timbre Fiscal 3% (2ª venta):';
         taxVal = price * 0.03;
       } else {
-        taxLabel = price <= 250000 ? 'Exenta IVA (≤Q250K · 3% timbre):' : 'IVA 12% incluido (1ª venta):';
-        taxVal = price <= 250000 ? price * 0.03 : price - (price / 1.12);
+        taxLabel = price <= 250000 ? 'Exenta IVA y timbre (≤Q250K · ≤80 m² · carencia):' : 'IVA 12% incluido (1ª venta):';
+        taxVal = price <= 250000 ? 0 : price - (price / 1.12);
       }
       const iusi = 0; // Decreto 18-2026: IUSI Q0 para vivienda desde 26 nov 2026
 
@@ -802,7 +807,7 @@
       document.getElementById('sim-iusi').textContent = 'Q0 (Exento vivienda · Dto. 18-2026)';
 
       document.getElementById('sim-script').textContent =
-        `¡Hola! Tengo una propiedad en ${fmtQ(price)} con compatibilidad estimada de ${prob}% para tu presupuesto (${fmtQ(budget)}). Con ${cfg.label}, el enganche estimado es de ${fmtQ(down)}${monthly > 0 ? ' y la cuota aproximada de ' + fmtQ(monthly) + '/mes' : ''}. ¿Te comparto fotos y agendamos visita?`;
+        `¡Hola! Tengo una propiedad en ${fmtQ(price)} con un índice de prioridad de ${prob}% para tu presupuesto (${fmtQ(budget)}). Con ${cfg.label}, el enganche estimado es de ${fmtQ(down)}${monthly > 0 ? ' y la cuota aproximada de ' + fmtQ(monthly) + '/mes' : ''}. ¿Te comparto fotos y agendamos visita?`;
     }
 
     function renderFAQ() {
