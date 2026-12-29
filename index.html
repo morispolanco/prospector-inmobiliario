@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prospector Inmobiliario IA · Encuentra Compradores Calificados por Probabilidad</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-light: #1A3C5E;
+      --gold: #B8860B;
+      --gold-hover: #9A7009;
+      --bg: #F8F7F4;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: #1F2937;
+    }
+    .score-bar-track {
+      background-color: #E5E7EB;
+      border-radius: 9999px;
+      overflow: hidden;
+      height: 8px;
+    }
+    .modal-backdrop {
+      background-color: rgba(15, 41, 66, 0.58);
+      backdrop-filter: blur(3px);
+    }
+    .hero-prop-tab.active {
+      background-color: #0F2942;
+      color: #FFFFFF;
+      border-color: #0F2942;
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Navigation -->
+  <header class="bg-[#0F2942] text-white border-b border-[#1A3C5E] sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex items-center justify-between gap-4">
+        <a href="#inicio" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-[#B8860B] flex items-center justify-center text-white font-bold text-base shadow">
+            PI
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-base tracking-tight">Prospector Inmobiliario</span>
+              <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full">OpenRouter Live</span>
+            </div>
+            <span class="block text-[11px] text-slate-300 leading-none mt-0.5">Creador de Prospectos · Modelo MaríaBarrera.info</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 text-xs font-medium text-slate-200">
+          <a href="#como-funciona" class="hover:text-amber-300 transition">Cómo funciona</a>
+          <a href="#demo-interactiva" class="hover:text-amber-300 transition">Demo en vivo</a>
+          <a href="#caso-real" class="hover:text-amber-300 transition">Caso MaríaBarrera.info</a>
+          <a href="#planes" class="hover:text-amber-300 transition">Planes</a>
+          <a href="#faq" class="hover:text-amber-300 transition">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-nav-demo" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#B8860B] hover:bg-[#9A7009] text-white transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Solicitar mi versión</span>
+          </button>
+          <button id="btn-mobile-menu" type="button" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pt-3 pb-1 border-t border-white/10 mt-3 flex flex-col gap-2 text-xs font-medium text-slate-200">
+        <a href="#como-funciona" class="mobile-nav-link py-1.5 hover:text-amber-300">Cómo funciona</a>
+        <a href="#demo-interactiva" class="mobile-nav-link py-1.5 hover:text-amber-300">Demo en vivo</a>
+        <a href="#caso-real" class="mobile-nav-link py-1.5 hover:text-amber-300">Caso MaríaBarrera.info</a>
+        <a href="#planes" class="mobile-nav-link py-1.5 hover:text-amber-300">Planes</a>
+        <a href="#faq" class="mobile-nav-link py-1.5 hover:text-amber-300">Preguntas frecuentes</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="bg-gradient-to-br from-[#0F2942] via-[#12314F] to-[#1A3C5E] pt-10 pb-16 sm:pt-14 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 text-white space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-amber-200">
+              <i data-lucide="radar" class="w-3.5 h-3.5"></i>
+              <span>Prospección con IA + Búsqueda Web en Tiempo Real</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Encuentra compradores reales para cada propiedad, <span class="text-amber-300">calificados por probabilidad</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+              Convierte tu catálogo inmobiliario en una lista priorizada de fuentes reales de compradores —empresas contratando, hospitales, escuelas, programas FHA/VA/CalHFA e inversionistas— con la razón exacta de ajuste, probabilidad de compra y guiones bilingües listos para WhatsApp.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#demo-interactiva" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-xl bg-[#B8860B] hover:bg-[#9A7009] text-white transition shadow-lg">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
+                <span>Probar calificador en vivo</span>
+              </a>
+              <a href="#caso-real" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+                <i data-lucide="home" class="w-4 h-4"></i>
+                <span>Ver caso MaríaBarrera.info</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-200">
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Modelo ponderado de 5 factores</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Cumplimiento Fair Housing</span>
+              <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Listo para Vercel + OpenRouter</span>
+            </div>
+          </div>
+
+          <!-- Right Interactive Preview Card (Modeled directly on mariabarrera_prospector.html) -->
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl overflow-hidden text-gray-800">
+              <!-- Preview Chrome Bar -->
+              <div class="bg-[#0F2942] px-4 py-3 flex items-center justify-between border-b border-[#1A3C5E]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 text-xs font-semibold text-slate-200">Vista previa · Radar de Prospectos</span>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full">En vivo</span>
+              </div>
+
+              <!-- Interactive Property Switcher inside Hero Card -->
+              <div class="p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-hero-prop="0" class="hero-prop-tab active px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-gray-300 transition">Palmdale · $499,999</button>
+                  <button type="button" data-hero-prop="1" class="hero-prop-tab px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition">Lancaster · $425,000</button>
+                  <button type="button" data-hero-prop="2" class="hero-prop-tab px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition">Rancho 1 Acre · $550,000</button>
+                </div>
+
+                <!-- Dynamic Prospect Card -->
+                <div id="hero-preview-card" class="rounded-xl border border-gray-200 p-4 bg-[#F8F7F4] space-y-3"></div>
+
+                <div class="flex items-center justify-between text-[11px] text-gray-500 pt-1">
+                  <span>Datos verificados del catálogo real de MaríaBarrera.info</span>
+                  <button id="btn-hero-copy" type="button" class="inline-flex items-center gap-1 font-semibold text-[#0F2942] hover:text-[#B8860B]">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>Copiar guion WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI / VALUE STRIP (Modeled on the 4 KPI cards) -->
+    <section aria-label="Beneficios clave" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
+            <span>Calificación Objetiva</span>
+            <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
+          </div>
+          <div class="text-2xl font-extrabold text-[#0F2942] mt-1">5 Factores</div>
+          <div class="text-xs text-gray-500 mt-0.5">Presupuesto, zona, extras, crédito y urgencia</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
+            <span>Búsqueda Web en Vivo</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#B8860B]"></i>
+          </div>
+          <div class="text-2xl font-extrabold text-[#0F2942] mt-1">OpenRouter</div>
+          <div class="text-xs text-gray-500 mt-0.5">Perplexity Sonar, Gemini y GPT :online</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
+            <span>Mensajes Listos</span>
+            <i data-lucide="message-square" class="w-4 h-4 text-[#0F2942]"></i>
+          </div>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">ES / EN</div>
+          <div class="text-xs text-gray-500 mt-0.5">Guiones bilingües por propiedad en 1 clic</div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-medium text-gray-500">
+            <span>Seguridad en Producción</span>
+            <i data-lucide="shield-check" class="w-4 h-4 text-amber-600"></i>
+          </div>
+          <div class="text-2xl font-extrabold text-[#0F2942] mt-1">Vercel Env</div>
+          <div class="text-xs text-gray-500 mt-0.5">Tu API key nunca se expone en el navegador</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (3 STEPS) -->
+    <section id="como-funciona" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Flujo de prospección</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">De catálogo estático a pipeline priorizado en 3 pasos</h2>
+        <p class="text-sm text-gray-600 mt-2">Diseñado para agentes inmobiliarios y equipos que quieren enfocarse en los compradores con mayor probabilidad real de cierre.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#0F2942] text-amber-300 font-extrabold flex items-center justify-center text-base">1</div>
+          <h3 class="text-base font-bold text-[#0F2942]">Carga tus propiedades</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Integra tu inventario activo (precio, ubicación, recámaras, sin HOA, aceptación de FHA/VA/CalVet o terreno amplio) o pega una nueva dirección directamente en el radar.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-[#B8860B] text-white font-extrabold flex items-center justify-center text-base">2</div>
+          <h3 class="text-base font-bold text-[#0F2942]">Detecta y califica en %</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            El motor cruza empleadores en expansión, hospitales, escuelas, commuters e inversionistas con tu propiedad y asigna una probabilidad ponderada de compra del 0% al 100%.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white font-extrabold flex items-center justify-center text-base">3</div>
+          <h3 class="text-base font-bold text-[#0F2942]">Contacta y da seguimiento</h3>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+            Filtra por prioridad Alta (≥80%), copia guiones personalizados en español o inglés para WhatsApp y correo, actualiza el estado en pipeline y exporta todo a CSV.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE INTERACTIVE SCORING DEMO -->
+    <section id="demo-interactiva" class="bg-white border-y border-gray-200 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Prueba el motor ahora</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Simulador de Probabilidad de Compra</h2>
+            <p class="text-sm text-gray-600 mt-1">Ajusta el perfil de un comprador y mira cómo la app calcula su porcentaje de cierre y redacta el mensaje inicial.</p>
+          </div>
+          <span class="text-xs font-medium text-gray-500 bg-[#F8F7F4] border border-gray-200 px-3 py-1.5 rounded-lg self-start md:self-auto">
+            Fórmula: Presupuesto 25% · Zona 20% · Características 20% · Crédito 20% · Urgencia 15%
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Controls -->
+          <div class="lg:col-span-7 bg-[#F8F7F4] rounded-2xl border border-gray-200 p-5 sm:p-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sim-prop-price" class="block text-xs font-semibold text-gray-700 mb-1">Precio de tu propiedad (USD)</label>
+                <input id="sim-prop-price" type="number" min="150000" max="2000000" step="5000" value="499999" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]/30" />
+              </div>
+              <div>
+                <label for="sim-budget" class="block text-xs font-semibold text-gray-700 mb-1">Presupuesto del prospecto (USD)</label>
+                <input id="sim-budget" type="number" min="150000" max="2000000" step="5000" value="515000" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]/30" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sim-financing" class="block text-xs font-semibold text-gray-700 mb-1">Estado financiero</label>
+                <select id="sim-financing" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg">
+                  <option value="96">Preaprobado Convencional / Cash</option>
+                  <option value="90" selected>Preaprobado FHA / VA / CalVet</option>
+                  <option value="82">Elegible CalHFA / Primer comprador</option>
+                  <option value="65">En trámite de preaprobación</option>
+                  <option value="42">Solo explorando opciones</option>
+                </select>
+              </div>
+              <div>
+                <label for="sim-location" class="block text-xs font-semibold text-gray-700 mb-1">Proximidad laboral / escolar</label>
+                <select id="sim-location" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg">
+                  <option value="96" selected>Misma ciudad / &lt;10 min del trabajo</option>
+                  <option value="88">Commuter directo por autopista (CA-14)</option>
+                  <option value="78">Zona vecina / inversión en renta</option>
+                  <option value="58">Ubicación secundaria</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sim-features" class="block text-xs font-semibold text-gray-700 mb-1">Ajuste de características</label>
+                <select id="sim-features" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg">
+                  <option value="95" selected>Coincide en todo (niveles, recámaras, sin HOA)</option>
+                  <option value="82">Cumple lo esencial (faltan extras menores)</option>
+                  <option value="64">Ajuste parcial (requiere concesiones)</option>
+                </select>
+              </div>
+              <div>
+                <label for="sim-urgency" class="block text-xs font-semibold text-gray-700 mb-1">Plazo de compra</label>
+                <select id="sim-urgency" class="w-full px-3 py-2 text-sm bg-white border border-gray-300 rounded-lg">
+                  <option value="96">Inmediato (0–30 días / reubicación)</option>
+                  <option value="84" selected>Corto plazo (1–3 meses)</option>
+                  <option value="64">Mediano plazo (3–6 meses)</option>
+                  <option value="40">Más de 6 meses</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Output -->
+          <div class="lg:col-span-5 bg-[#0F2942] text-white rounded-2xl p-5 sm:p-6 shadow-lg flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Probabilidad Calculada</span>
+                <span id="sim-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Alta Probabilidad</span>
+              </div>
+
+              <div class="flex items-baseline gap-3">
+                <span id="sim-score" class="text-5xl font-extrabold text-white">92%</span>
+                <span class="text-xs text-slate-300">prioridad de seguimiento</span>
+              </div>
+
+              <div class="w-full h-2.5 bg-white/15 rounded-full overflow-hidden">
+                <div id="sim-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 92%"></div>
+              </div>
+
+              <div id="sim-breakdown" class="grid grid-cols-5 gap-1.5 text-center text-[11px]"></div>
+
+              <div class="bg-white/10 rounded-xl p-3.5 border border-white/15 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-200">Guion sugerido (WhatsApp)</span>
+                  <button id="btn-sim-copy" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-[#B8860B] hover:bg-[#9A7009] px-2.5 py-1 rounded-md transition">
+                    <i data-lucide="copy" class="w-3 h-3"></i> Copiar
+                  </button>
+                </div>
+                <p id="sim-script" class="text-xs text-slate-200 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL CASE STUDY: MARIABARRERA.INFO -->
+    <section id="caso-real" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B8860B]">
+              <i data-lucide="award" class="w-4 h-4"></i> Caso real implementado
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] leading-tight">
+              Construido a medida para MaríaBarrera.info (LPT Realty)
+            </h2>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              Tomamos las propiedades reales en venta de Maria A. Barrera (Palmdale y Lancaster, CA) y conectamos cada casa con los motores económicos reales del Valle del Antílope: la expansión del programa B-21 en Plant 42, hospitales locales, distritos escolares, familias VA/CalVet de Edwards AFB y commuters de la autopista CA-14.
+            </p>
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <div class="bg-[#F8F7F4] rounded-xl p-3 border border-gray-200 text-center">
+                <div class="text-xl font-extrabold text-[#0F2942]">14</div>
+                <div class="text-[11px] text-gray-500">Fuentes verificadas</div>
+              </div>
+              <div class="bg-[#F8F7F4] rounded-xl p-3 border border-gray-200 text-center">
+                <div class="text-xl font-extrabold text-emerald-700">82%</div>
+                <div class="text-[11px] text-gray-500">Probabilidad media</div>
+              </div>
+              <div class="bg-[#F8F7F4] rounded-xl p-3 border border-gray-200 text-center">
+                <div class="text-xl font-extrabold text-amber-700">9</div>
+                <div class="text-[11px] text-gray-500">Prioridad ≥80%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <div class="rounded-xl border border-gray-200 p-4 bg-[#F8F7F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Disponible</span>
+                  <span class="text-xs font-bold text-[#0F2942]">37635 28th Street, Palmdale · $499,999</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1">Match principal: Ingenieros de Northrop Grumman Plant 42 (91%), personal de Palmdale School District a 1 cuadra de Desert Rose Elementary (88%) y commuters de la 14 FWY (87%).</p>
+              </div>
+              <span class="text-xl font-extrabold text-emerald-700 shrink-0">91%</span>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 p-4 bg-[#F8F7F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Disponible</span>
+                  <span class="text-xs font-bold text-[#0F2942]">1606 E Avenue J4, Lancaster · $425,000</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1">Match principal: Personal de High Desert Regional Health Center y AV Medical Center (85%), familias multigeneracionales de la Cámara Hispana (83%) e inversionistas Buy-and-Hold (78%).</p>
+              </div>
+              <span class="text-xl font-extrabold text-emerald-700 shrink-0">85%</span>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 p-4 bg-[#F8F7F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">En negociación</span>
+                  <span class="text-xs font-bold text-[#0F2942]">3339 E Avenue H 2, Lancaster · $550,000</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1">Match principal: Comunidad ecuestre y contratistas buscando terreno de 1.03 acres en zona RR-1 sin HOA para ofertas de respaldo (72%).</p>
+              </div>
+              <span class="text-xl font-extrabold text-amber-700 shrink-0">72%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING / DEPLOYMENT TIERS -->
+    <section id="planes" class="bg-white border-y border-gray-200 py-14 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Implementación flexible</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Despliégalo para tu marca inmobiliaria</h2>
+          <p class="text-sm text-gray-600 mt-2">Elige si prefieres una instalación lista en tu propio Vercel o un plan gestionado con actualizaciones de catálogo.</p>
+
+          <!-- Billing Toggle -->
+          <div class="inline-flex items-center gap-1 p-1 mt-5 rounded-xl bg-[#F8F7F4] border border-gray-200">
+            <button id="btn-billing-once" type="button" class="px-4 py-1.5 text-xs font-bold rounded-lg bg-[#0F2942] text-white transition">Instalación Única</button>
+            <button id="btn-billing-monthly" type="button" class="px-4 py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-[#0F2942] transition">Plan Gestionado / Mes</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Plan 1 -->
+          <div class="rounded-2xl border border-gray-200 p-6 bg-[#F8F7F4]/50 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Agente Independiente</div>
+              <div class="flex items-baseline gap-1">
+                <span data-price-once="$290" data-price-monthly="$49" class="plan-price text-4xl font-extrabold text-[#0F2942]">$290</span>
+                <span data-period-once="pago único" data-period-monthly="/ mes" class="plan-period text-xs text-gray-500">pago único</span>
+              </div>
+              <p class="text-xs text-gray-600">Ideal para un REALTOR® individual con hasta 10 propiedades activas en su sitio web.</p>
+              <ul class="space-y-2 text-xs text-gray-700 pt-2">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Personalizado con tu marca, teléfono y DRE</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Lista inicial de 12–15 fuentes verificadas</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Calificador de 5 factores + Exportación CSV</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Guiones bilingües ES / EN listos para WhatsApp</li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Agente Independiente" class="btn-select-plan w-full py-2.5 text-xs font-bold rounded-xl border border-[#0F2942] text-[#0F2942] hover:bg-[#0F2942] hover:text-white transition">
+              Elegir Agente Independiente
+            </button>
+          </div>
+
+          <!-- Plan 2 (Featured) -->
+          <div class="rounded-2xl border-2 border-[#B8860B] p-6 bg-white shadow-lg flex flex-col justify-between space-y-6 relative">
+            <span class="absolute -top-3 right-5 bg-[#B8860B] text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Más elegido</span>
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Prospector Live (Vercel + OpenRouter)</div>
+              <div class="flex items-baseline gap-1">
+                <span data-price-once="$490" data-price-monthly="$89" class="plan-price text-4xl font-extrabold text-[#0F2942]">$490</span>
+                <span data-period-once="pago único" data-period-monthly="/ mes" class="plan-period text-xs text-gray-500">pago único</span>
+              </div>
+              <p class="text-xs text-gray-600">El paquete completo con búsqueda web en vivo mediante OpenRouter y API segura en Vercel.</p>
+              <ul class="space-y-2 text-xs text-gray-700 pt-2">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Todo lo del plan Agente Independiente</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Radar en vivo con Perplexity Sonar / Gemini :online</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Función serverless <code>/api/openrouter</code> segura</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Personalización de guiones con IA por prospecto</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Analítica de mercado comparativa con Chart.js</li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Prospector Live (Vercel + OpenRouter)" class="btn-select-plan w-full py-2.5 text-xs font-bold rounded-xl bg-[#0F2942] hover:bg-[#1A3C5E] text-white transition shadow">
+              Solicitar Prospector Live
+            </button>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="rounded-2xl border border-gray-200 p-6 bg-[#F8F7F4]/50 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Equipo / Brokerage</div>
+              <div class="flex items-baseline gap-1">
+                <span data-price-once="$890" data-price-monthly="$179" class="plan-price text-4xl font-extrabold text-[#0F2942]">$890</span>
+                <span data-period-once="pago único" data-period-monthly="/ mes" class="plan-period text-xs text-gray-500">pago único</span>
+              </div>
+              <p class="text-xs text-gray-600">Para oficinas o equipos con múltiples agentes, zonas y catálogos en crecimiento.</p>
+              <ul class="space-y-2 text-xs text-gray-700 pt-2">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Múltiples agentes y territorios ilimitados</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Conexión a tu CRM o Google Sheets / Webhook</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Dominio propio (ej. prospector.tusitio.com)</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Sesión de capacitación para el equipo</li>
+              </ul>
+            </div>
+            <button type="button" data-plan="Equipo / Brokerage" class="btn-select-plan w-full py-2.5 text-xs font-bold rounded-xl border border-[#0F2942] text-[#0F2942] hover:bg-[#0F2942] hover:text-white transition">
+              Hablar para Equipo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION -->
+    <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="text-center mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#B8860B]">Preguntas frecuentes</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942] mt-1">Todo lo que necesitas saber</h2>
+      </div>
+
+      <div id="faq-list" class="space-y-3"></div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="bg-gradient-to-r from-[#0F2942] to-[#1A3C5E] rounded-2xl p-8 sm:p-10 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-extrabold">¿Listo para priorizar a tus mejores compradores?</h2>
+          <p class="text-sm text-slate-200">
+            Adapta este mismo Prospector Inmobiliario a tu sitio web, conecta tu clave de OpenRouter en Vercel y empieza a trabajar cada propiedad con datos verificados.
+          </p>
+        </div>
+        <button id="btn-cta-bottom" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold rounded-xl bg-[#B8860B] hover:bg-[#9A7009] text-white transition shadow-lg shrink-0">
+          <i data-lucide="rocket" class="w-4 h-4"></i>
+          <span>Quiero mi Prospector ahora</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Request / Demo Modal -->
+  <div id="lead-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-gray-200 overflow-hidden">
+      <div class="bg-[#0F2942] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Implementación personalizada</span>
+          <h3 id="lead-modal-title" class="text-base font-bold">Solicitar tu Prospector Inmobiliario</h3>
+        </div>
+        <button id="btn-close-lead-modal" type="button" aria-label="Cerrar" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="lead-form" class="p-5 space-y-4">
+        <div>
+          <label for="lead-plan" class="block text-xs font-semibold text-gray-700 mb-1">Plan de interés</label>
+          <select id="lead-plan" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white">
+            <option value="Prospector Live (Vercel + OpenRouter)">Prospector Live (Vercel + OpenRouter)</option>
+            <option value="Agente Independiente">Agente Independiente</option>
+            <option value="Equipo / Brokerage">Equipo / Brokerage</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="lead-name" class="block text-xs font-semibold text-gray-700 mb-1">Tu nombre *</label>
+            <input id="lead-name" type="text" required placeholder="Ej. Maria A. Barrera" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          </div>
+          <div>
+            <label for="lead-site" class="block text-xs font-semibold text-gray-700 mb-1">Sitio web o ciudad *</label>
+            <input id="lead-site" type="text" required placeholder="Ej. mariabarrera.info" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          </div>
+        </div>
+
+        <div>
+          <label for="lead-contact" class="block text-xs font-semibold text-gray-700 mb-1">WhatsApp o correo electrónico *</label>
+          <input id="lead-contact" type="text" required placeholder="Ej. +1 (213) 422-5745 o correo@dominio.com" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 text-sm font-bold rounded-xl bg-[#B8860B] hover:bg-[#9A7009] text-white transition shadow">
+          Enviar solicitud
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <div><strong>Prospector Inmobiliario IA</strong> · Basado en el modelo real desarrollado para MaríaBarrera.info (LPT Realty).</div>
+      <div>Cumplimiento Fair Housing · Despliegue seguro en Vercel + OpenRouter.</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. HERO PREVIEW DATA (MODELED ON MARIABARRERA.INFO)
+    // =========================================================================
+    const HERO_SAMPLES = [
+      {
+        sector: 'AEROESPACIAL',
+        tier: 'Alta Probabilidad',
+        tierClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+        barClass: 'bg-emerald-600',
+        textClass: 'text-emerald-700',
+        location: 'Air Force Plant 42, Palmdale, CA',
+        name: 'Northrop Grumman — Plant 42 (Programa B-21 Raider)',
+        budget: '$450,000 – $600,000',
+        financing: 'Convencional (10–20%) o VA',
+        reason: 'Expansión del programa B-21 (+25% capacidad, $4.5B federales en 2026) con miles de vacantes activas en Palmdale. Ajuste directo con 37635 28th St ($499,999, 1 nivel, sin HOA).',
+        match: 'Casa remodelada en Palmdale ($499,999)',
+        prob: 91,
+        factors: [94, 95, 86, 92, 88],
+        script: 'Hola, soy REALTOR® en Palmdale. Tengo disponible una casa remodelada de un solo nivel sin HOA en 37635 28th St ($499,999), a minutos de Plant 42 y a 2 millas de la 14 FWY. ¿Le comparto fotos y detalles?'
+      },
+      {
+        sector: 'SALUD',
+        tier: 'Alta Probabilidad',
+        tierClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+        barClass: 'bg-emerald-600',
+        textClass: 'text-emerald-700',
+        location: 'Lancaster, CA 93535 (Avenue J / I)',
+        name: 'High Desert Regional Health Center & AV Medical Center',
+        budget: '$400,000 – $500,000',
+        financing: 'Convencional / FHA / CalHFA',
+        reason: 'Ubicados en el mismo código postal 93535 y corredor Avenue J que 1606 E Ave J4 ($425,000, $191/sq ft). 2,224 sq ft con recámara y baño completo en planta baja.',
+        match: 'Casa de dos pisos remodelada en Lancaster ($425,000)',
+        prob: 85,
+        factors: [90, 94, 84, 85, 72],
+        script: 'Hola, tengo disponible en 1606 E Ave J4, Lancaster ($425,000) una casa de 2,224 sq ft con recámara y baño completo en planta baja, a minutos de AV Medical Center. ¿Coordinamos visita?'
+      },
+      {
+        sector: 'TERRENO RR-1',
+        tier: 'Media-Alta',
+        tierClass: 'bg-amber-100 text-amber-800 border border-amber-200',
+        barClass: 'bg-amber-500',
+        textClass: 'text-amber-700',
+        location: 'East Lancaster / Quartz Hill (1+ acre)',
+        name: 'Comunidad Ecuestre y Contratistas (Oferta de Respaldo)',
+        budget: '$520,000 – $620,000',
+        financing: 'Convencional / Cash / VA',
+        reason: '3339 E Ave H 2 ($550,000) ofrece 1.03 acres en zona RR-1 con permiso para caballos y $0 HOA. Ideal para captar ofertas de respaldo y compradores rurales.',
+        match: 'Casa estilo rancho 1 acre en Lancaster ($550,000)',
+        prob: 72,
+        factors: [76, 78, 95, 74, 40],
+        script: 'Hola, estamos recibiendo ofertas de respaldo para una propiedad estilo rancho de 1.03 acres en zona RR-1 (caballos permitidos, sin HOA) en Lancaster ($550,000). ¿Te gustaría recibir la ficha?'
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: '¿De dónde obtiene los datos cuando uso OpenRouter?',
+        a: 'La función serverless /api/openrouter consulta modelos con búsqueda web en vivo (como Perplexity Sonar, Perplexity Sonar Pro o Gemini 2.5 Flash :online) para detectar noticias recientes de contrataciones, programas estatales de vivienda, tasas y fuentes locales de demanda alrededor de cada propiedad.'
+      },
+      {
+        q: '¿Entrega teléfonos privados de personas buscando casa?',
+        a: 'No. Por ética y privacidad, el sistema no raspa datos personales privados. Identifica fuentes verificables de compradores (empleadores en expansión, oficinas de vivienda militar, hospitales, cámaras de comercio, distritos escolares e inversionistas) y además te permite calificar los leads individuales que recibas por WhatsApp, Zillow o Open Houses.'
+      },
+      {
+        q: '¿Cumple con las normas de Fair Housing en Estados Unidos?',
+        a: 'Sí. Tanto la fórmula ponderada de 5 factores como las instrucciones del servidor OpenRouter evalúan exclusivamente variables objetivas: presupuesto, ubicación laboral/escolar, características físicas de la vivienda, elegibilidad financiera y plazo de compra.'
+      },
+      {
+        q: '¿Qué necesito para desplegarlo en Vercel?',
+        a: 'Solo descomprimir el paquete .zip, subirlo a Vercel (desde GitHub o con npx vercel) y agregar tu clave OPENROUTER_API_KEY en Project Settings → Environment Variables. No requiere base de datos ni compilación compleja.'
+      }
+    ];
+
+    let activeHeroIdx = 0;
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-enter bg-[#0F2942] text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2';
+      el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300 shrink-0"></i><span>${msg}</span>`;
+      box.appendChild(el);
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copiado`)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(`${label} copiado`); } catch (e) { showToast('Copia manual requerida'); }
+      ta.remove();
+    }
+
+    function renderHeroCard(idx) {
+      activeHeroIdx = idx;
+      const item = HERO_SAMPLES[idx];
+      const labels = ['Pre', 'Ubi', 'Car', 'Fin', 'Urg'];
+      const card = document.getElementById('hero-preview-card');
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-200/80 text-[#0F2942]">${item.sector}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${item.tierClass}">${item.tier}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-[#0F2942] leading-snug">${item.name}</h3>
+            <p class="text-[11px] text-gray-500">${item.location}</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-[10px] font-semibold uppercase text-gray-500">Probabilidad</div>
+            <div class="text-2xl font-extrabold ${item.textClass}">${item.prob}%</div>
+          </div>
+        </div>
+
+        <div class="score-bar-track">
+          <div class="h-full ${item.barClass} transition-all duration-300" style="width:${item.prob}%"></div>
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5 text-center text-[10px] text-gray-500">
+          ${item.factors.map((v, i) => `<div class="bg-white rounded-md py-1 border border-gray-200"><strong class="block text-gray-800">${v}</strong>${labels[i]}</div>`).join('')}
+        </div>
+
+        <p class="text-xs text-gray-700 leading-relaxed"><strong class="text-[#0F2942]">Razón:</strong> ${item.reason}</p>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-semibold">Match: ${item.match}</span>
+          <span class="text-gray-500">${item.budget}</span>
+        </div>
+      `;
+
+      document.querySelectorAll('.hero-prop-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+    }
+
+    function updateSimulator() {
+      const propPrice = Math.max(100000, Number(document.getElementById('sim-prop-price').value) || 499999);
+      const budget = Math.max(100000, Number(document.getElementById('sim-budget').value) || 515000);
+      const financing = Number(document.getElementById('sim-financing').value) || 90;
+      const location = Number(document.getElementById('sim-location').value) || 96;
+      const features = Number(document.getElementById('sim-features').value) || 95;
+      const urgency = Number(document.getElementById('sim-urgency').value) || 84;
+
+      const ratio = budget / propPrice;
+      let budgetScore = 35;
+      if (ratio >= 1.03) budgetScore = 96;
+      else if (ratio >= 0.98) budgetScore = 90;
+      else if (ratio >= 0.92) budgetScore = 76;
+      else if (ratio >= 0.85) budgetScore = 58;
+
+      const prob = Math.round(budgetScore * 0.25 + location * 0.20 + features * 0.20 + financing * 0.20 + urgency * 0.15);
+
+      document.getElementById('sim-score').textContent = `${prob}%`;
+      const bar = document.getElementById('sim-bar');
+      const badge = document.getElementById('sim-badge');
+      bar.style.width = `${prob}%`;
+
+      if (prob >= 80) {
+        bar.className = 'h-full bg-emerald-400 transition-all duration-300';
+        badge.textContent = 'Alta Probabilidad';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+      } else if (prob >= 65) {
+        bar.className = 'h-full bg-amber-400 transition-all duration-300';
+        badge.textContent = 'Media-Alta';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30';
+      } else {
+        bar.className = 'h-full bg-slate-400 transition-all duration-300';
+        badge.textContent = 'Exploratorio';
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-white/15 text-slate-200 border border-white/20';
+      }
+
+      const fVals = [
+        ['Pre', budgetScore],
+        ['Ubi', location],
+        ['Car', features],
+        ['Fin', financing],
+        ['Urg', urgency]
+      ];
+      document.getElementById('sim-breakdown').innerHTML = fVals.map(([k, v]) => `
+        <div class="bg-white/10 rounded-lg py-1.5 border border-white/10">
+          <strong class="block text-white">${v}</strong>
+          <span class="text-slate-300">${k}</span>
+        </div>
+      `).join('');
+
+      const priceStr = '$' + propPrice.toLocaleString('en-US');
+      const budgetStr = '$' + budget.toLocaleString('en-US');
+      const urgencyNote = prob >= 80
+        ? 'Tiene un ajuste sobresaliente con su presupuesto y disponibilidad inmediata.'
+        : 'Podemos revisar opciones de financiamiento o propiedades similares dentro de su rango.';
+
+      document.getElementById('sim-script').textContent =
+        `Hola, vi que buscas propiedad con presupuesto cercano a ${budgetStr}. Actualmente tengo una excelente opción en ${priceStr} (compatibilidad estimada ${prob}%). ${urgencyNote} ¿Te gustaría que te envíe fotos y agendemos una visita esta semana?`;
+    }
+
+    function renderFAQ() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = FAQS.map((item, idx) => `
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+          <button type="button" data-faq="${idx}" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-gray-50 transition">
+            <span class="text-sm font-bold text-[#0F2942]">${item.q}</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-gray-500 transition-transform duration-200 shrink-0"></i>
+          </button>
+          <div id="faq-ans-${idx}" class="hidden px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLeadModal(planName) {
+      const modal = document.getElementById('lead-modal');
+      if (planName) document.getElementById('lead-plan').value = planName;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLeadModal() {
+      const modal = document.getElementById('lead-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setBillingMode(mode) {
+      const isOnce = mode === 'once';
+      const btnOnce = document.getElementById('btn-billing-once');
+      const btnMon = document.getElementById('btn-billing-monthly');
+      btnOnce.className = isOnce
+        ? 'px-4 py-1.5 text-xs font-bold rounded-lg bg-[#0F2942] text-white transition'
+        : 'px-4 py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-[#0F2942] transition';
+      btnMon.className = !isOnce
+        ? 'px-4 py-1.5 text-xs font-bold rounded-lg bg-[#0F2942] text-white transition'
+        : 'px-4 py-1.5 text-xs font-semibold rounded-lg text-gray-600 hover:text-[#0F2942] transition';
+
+      document.querySelectorAll('.plan-price').forEach(el => {
+        el.textContent = isOnce ? el.dataset.priceOnce : el.dataset.priceMonthly;
+      });
+      document.querySelectorAll('.plan-period').forEach(el => {
+        el.textContent = isOnce ? el.dataset.periodOnce : el.dataset.periodMonthly;
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeroCard(0);
+      updateSimulator();
+      renderFAQ();
+
+      // Hero switcher
+      document.querySelectorAll('.hero-prop-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderHeroCard(Number(btn.dataset.heroProp)));
+      });
+      document.getElementById('btn-hero-copy').addEventListener('click', () => {
+        copyText(HERO_SAMPLES[activeHeroIdx].script, 'Guion de WhatsApp');
+      });
+
+      // Mobile menu
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+      });
+
+      // Simulator inputs
+      ['sim-prop-price', 'sim-budget', 'sim-financing', 'sim-location', 'sim-features', 'sim-urgency'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSimulator);
+        document.getElementById(id).addEventListener('change', updateSimulator);
+      });
+      document.getElementById('btn-sim-copy').addEventListener('click', () => {
+        copyText(document.getElementById('sim-script').textContent, 'Guion personalizado');
+      });
+
+      // Billing toggle
+      document.getElementById('btn-billing-once').addEventListener('click', () => setBillingMode('once'));
+      document.getElementById('btn-billing-monthly').addEventListener('click', () => setBillingMode('monthly'));
+
+      // FAQ accordion
+      document.getElementById('faq-list').addEventListener('click', e => {
+        const btn = e.target.closest('.faq-toggle');
+        if (!btn) return;
+        const idx = btn.dataset.faq;
+        const ans = document.getElementById(`faq-ans-${idx}`);
+        const icon = btn.querySelector('.faq-icon');
+        const isHidden = ans.classList.toggle('hidden');
+        if (icon) icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      // Lead modal triggers
+      document.getElementById('btn-nav-demo').addEventListener('click', () => openLeadModal('Prospector Live (Vercel + OpenRouter)'));
+      document.getElementById('btn-cta-bottom').addEventListener('click', () => openLeadModal('Prospector Live (Vercel + OpenRouter)'));
+      document.querySelectorAll('.btn-select-plan').forEach(btn => {
+        btn.addEventListener('click', () => openLeadModal(btn.dataset.plan));
+      });
+      document.getElementById('btn-close-lead-modal').addEventListener('click', closeLeadModal);
+      document.getElementById('lead-modal').addEventListener('click', e => {
+        if (e.target.id === 'lead-modal') closeLeadModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLeadModal();
+      });
+
+      // Lead form submit
+      document.getElementById('lead-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('lead-name').value.trim();
+        const plan = document.getElementById('lead-plan').value;
+        try {
+          const prev = JSON.parse(localStorage.getItem('prospector_landing_leads') || '[]');
+          prev.push({ name, plan, site: document.getElementById('lead-site').value.trim(), contact: document.getElementById('lead-contact').value.trim(), date: new Date().toISOString() });
+          localStorage.setItem('prospector_landing_leads', JSON.stringify(prev));
+        } catch (err) {}
+        e.target.reset();
+        closeLeadModal();
+        showToast(`¡Gracias, ${name}! Solicitud registrada para ${plan}.`);
+      });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
